@@ -1,6 +1,14 @@
-## Information being tracked:
+Model:
 
-### Puzzle data:
+### Entities
+
+- Puzzle
+- Attempt
+- Exercise
+- Exercise_attempt
+
+
+### Puzzle
 
 - id
 - title
@@ -12,7 +20,8 @@
 - image (later)
 - link to listing (later)
 
-### Attempt data:
+
+### Attempt
 
 - id
 - puzzle_id
@@ -27,16 +36,24 @@
 - date
 - notes
 
-### Exercise:
+
+### Exercise
 
 - id
 - name
 - description
 
-### Exercise attempt:
+
+### Exercise_attempt
 
 - id
 - exercise_id
 - time
 - date
 - notes
+
+
+### Open questions
+
+- naming conventions for tables, columns
+- format for storing time
