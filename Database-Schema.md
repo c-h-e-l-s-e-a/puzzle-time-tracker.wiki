@@ -1,22 +1,46 @@
 ### Entities
 
+- Manufacturer (or is PuzzleManufacturer a better name?)
 - Puzzle
 - Attempt
 - Exercise
 - Exercise_attempt
 
 
+### Manufacturer
+
+- id
+- name
+
+```
+TABLE Manufacturer {
+  ManufacturerId : INTEGER PRIMARY KEY
+  Name : TEXT
+}
+```
+
+
 ### Puzzle
 
 - id
-- title
+- name
 - manufacturer_identifier
-- manufacturer
 - artist
 - piece_count
 - year
 - image (later)
 - link to listing (later)
+
+```
+TABLE Puzzle {
+  PuzzleId : INTEGER PRIMARY KEY
+  Name : TEXT
+  ManufacturerId : INTEGER REFERENCES Manufacturer(ManufacturerID)
+  Artist : TEXT
+  PieceCount : INTEGER
+  Year : INTEGER
+}
+```
 
 
 ### Attempt
@@ -33,6 +57,10 @@
 - attempt_number (not relevant if date present? calculated?)
 - date
 - notes
+
+```
+
+```
 
 
 ### Exercise
@@ -53,5 +81,12 @@
 
 ### Open questions
 
-- naming conventions for tables, columns
-- format for storing time
+- naming conventions for tables, columns?
+- syntax and case conventions for tables, columns?
+- format for storing time?
+- should id for each table just be `id` or be more descriptive?
+- numeric type that doesn't allow negative numbers? (review type system)
+- what to do for empty values (specifically at least manufacturer not known, no sort time, no finishing time)
+- how to include an image?
+- best practice for including a link?
+- lots of small tables for any column with enumeration type?
