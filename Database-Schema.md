@@ -59,7 +59,11 @@ TABLE Puzzle {
 - notes
 
 ```
-
+TABLE Attempt {
+  AttemptId : INTEGER PRIMARY KEY
+  PuzzleId : INTEGER REFERENCES Puzzle(PuzzleId)
+  BuildStyle : ENUM('fast', 'slow')
+}
 ```
 
 
@@ -90,3 +94,7 @@ TABLE Puzzle {
 - how to include an image?
 - best practice for including a link?
 - lots of small tables for any column with enumeration type?
+
+### Notes to self:
+
+- create types for reused enum types
